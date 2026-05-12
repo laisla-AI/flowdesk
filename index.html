@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#185FA5"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="FlowDesk"/>
+<meta name="description" content="Sistema de produtividade e controle financeiro pessoal e de trabalho"/>
+<link rel="manifest" href="./manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<title>FlowDesk</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg-app:#f4f4f2;
+  --ac:#185FA5;--ac-light:#E6F1FB;--ac-dark:#0C447C;
+  --btn-b:#185FA5;--btn-g:#0F6E56;
+  --nav-bg:#E6F1FB;--nav-color:#185FA5;--nav-border:#185FA5;
+  --rsv-color:#1D9E75;
+  --mcard:#e8e8e4;
+  --text:#1a1a1a;--text2:#6b6b6b;--text3:#9a9a9a;
+  --card-bg:#ffffff;--card-border:rgba(0,0,0,0.1);
+  --input-bg:#ffffff;--input-border:rgba(0,0,0,0.2);
+  --divider:rgba(0,0,0,0.08);
+  --bar-trk:#e8e8e4;
+}
+[data-theme="blue"]{--bg-app:#ddeaf7;--mcard:#c8ddf2;--nav-bg:#c8ddf2;--nav-color:#0C447C;--nav-border:#378ADD;--ac:#185FA5;--ac-light:#E6F1FB;--ac-dark:#0C447C;--btn-b:#185FA5;--btn-g:#378ADD;--rsv-color:#378ADD}
+[data-theme="pink"]{--bg-app:#fce8f1;--mcard:#f7d0e4;--nav-bg:#f7d0e4;--nav-color:#72243E;--nav-border:#D4537E;--ac:#993556;--ac-light:#FBEAF0;--ac-dark:#72243E;--btn-b:#993556;--btn-g:#D4537E;--rsv-color:#D4537E}
+[data-theme="green"]{--bg-app:#daf0e4;--mcard:#bde4cc;--nav-bg:#bde4cc;--nav-color:#27500A;--nav-border:#639922;--ac:#3B6D11;--ac-light:#EAF3DE;--ac-dark:#27500A;--btn-b:#3B6D11;--btn-g:#639922;--rsv-color:#639922}
+@media(prefers-color-scheme:dark){
+  :root{--bg-app:#1a1a1a;--mcard:#2a2a2a;--text:#f0f0f0;--text2:#aaaaaa;--text3:#777777;--card-bg:#242424;--card-border:rgba(255,255,255,0.1);--input-bg:#2e2e2e;--input-border:rgba(255,255,255,0.2);--divider:rgba(255,255,255,0.08);--bar-trk:#2e2e2e}
+  [data-theme="blue"]{--bg-app:#0d1b2e;--mcard:#1a2d44}
+  [data-theme="pink"]{--bg-app:#2e0e1a;--mcard:#3d1528}
+  [data-theme="green"]{--bg-app:#0e2018;--mcard:#152e1f}
+}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{background:var(--bg-app);color:var(--text);transition:background 0.3s}
+#app{height:100vh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;background:var(--bg-app);transition:background 0.3s}
+.topbar{background:var(--card-bg);border-bottom:0.5px solid var(--card-border);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
+.logo{font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;flex-shrink:0}
+.logo i{color:var(--ac);font-size:18px}
+.topbar-right{display:flex;align-items:center;gap:6px}
+.pickers{display:flex;align-items:center;gap:6px}
+.picker-group{display:flex;flex-direction:column;align-items:center;gap:3px}
+.picker-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em}
+.circles{display:flex;gap:4px}
+.tc{width:16px;height:16px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.18s;flex-shrink:0}
+.tc.active{border-color:var(--text);transform:scale(1.2)}
+.tc:hover{transform:scale(1.15)}
+.tc-default{background:linear-gradient(135deg,#185FA5 50%,#1D9E75 50%)}
+.tc-blue{background:#185FA5}
+.tc-pink{background:#D4537E}
+.tc-green{background:#3B6D11}
+.tc-bg-default{background:#c8c8c0;border:1.5px solid #aaa}
+.tc-bg-blue{background:#ddeaf7;border:1.5px solid #185FA5}
+.tc-bg-pink{background:#fce8f1;border:1.5px solid #D4537E}
+.tc-bg-green{background:#daf0e4;border:1.5px solid #3B6D11}
+.sep{width:1px;height:24px;background:var(--divider)}
+.cloud-btn{display:flex;align-items:center;gap:4px;padding:5px 9px;border:0.5px solid var(--input-border);border-radius:8px;cursor:pointer;font-size:11px;color:var(--text2);background:var(--card-bg);transition:all 0.2s;white-space:nowrap;font-family:inherit}
+.cloud-btn.saved{color:#0F6E56;border-color:#9FE1CB;background:#E1F5EE}
+.cloud-btn.saving{color:var(--ac);border-color:var(--ac-light);background:var(--ac-light)}
+.nav{display:flex;background:var(--card-bg);border-bottom:0.5px solid var(--card-border);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;cursor:pointer;border:none;border-bottom:2.5px solid transparent;color:var(--text2);background:var(--card-bg);font-size:10px;font-family:inherit;transition:all 0.18s;flex:1;min-width:56px}
+.nav-btn i{font-size:18px}
+.nav-btn.active{color:var(--nav-color);border-bottom-color:var(--nav-border);background:var(--nav-bg)}
+.pages{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.page{display:none;padding:12px;flex-direction:column;gap:12px;padding-bottom:20px}
+.page.show{display:flex}
+.card{background:var(--card-bg);border:0.5px solid var(--card-border);border-radius:12px;padding:14px}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:500;color:var(--text2);display:flex;align-items:center;gap:6px}
+.card-title i{font-size:15px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mcard{background:var(--mcard);border-radius:8px;padding:12px;transition:background 0.3s}
+.mlabel{font-size:11px;color:var(--text2);margin-bottom:3px}
+.mval{font-size:20px;font-weight:600;color:var(--text)}
+.mval.g{color:var(--btn-g)}.mval.r{color:#A32D2D}.mval.b{color:var(--ac)}
+.msub{font-size:11px;color:var(--text3);margin-top:2px}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:500;white-space:nowrap}
+.bw{background:var(--ac-light);color:var(--ac-dark)}
+.bp{background:#E1F5EE;color:#085041}
+.ba{background:#FAEEDA;color:#633806}
+.btn{font-size:12px;padding:7px 12px;border:0.5px solid var(--input-border);border-radius:8px;cursor:pointer;background:var(--card-bg);color:var(--text);display:inline-flex;align-items:center;gap:4px;font-family:inherit;transition:all 0.15s;-webkit-appearance:none}
+.btn:active{transform:scale(0.97)}
+.btn-b{background:var(--btn-b);color:#fff;border-color:var(--btn-b)}
+.btn-g{background:var(--btn-g);color:#fff;border-color:var(--btn-g)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select,textarea{font-size:13px;padding:0 10px;height:36px;border:0.5px solid var(--input-border);border-radius:8px;background:var(--input-bg);color:var(--text);font-family:inherit;width:100%;-webkit-appearance:none;appearance:none;outline:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-light)}
+.pay-item{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--divider)}
+.pay-item:last-child{border-bottom:none}
+.pay-name{font-size:13px;color:var(--text);font-weight:500}
+.pay-sub{font-size:11px;color:var(--text2)}
+.pay-val{font-size:13px;font-weight:600}
+.pay-val.deb{color:#A32D2D}.pay-val.cre{color:var(--btn-g)}
+.task-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid var(--divider)}
+.task-row:last-child{border-bottom:none}
+.chk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--input-border);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.chk.done{background:var(--btn-g);border-color:var(--btn-g);color:#fff}
+.task-txt{font-size:13px;flex:1;color:var(--text)}
+.task-txt.done{text-decoration:line-through;color:var(--text3)}
+.prio-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ph{background:#E24B4A}.pm{background:#EF9F27}.pl{background:#639922}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bar-lbl{font-size:12px;color:var(--text2);width:90px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-trk{flex:1;height:5px;background:var(--bar-trk);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px}
+.bar-v{font-size:11px;color:var(--text2);width:60px;text-align:right;flex-shrink:0}
+.divider{height:0.5px;background:var(--divider);margin:10px 0}
+.sec-lbl{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.rsv-trk{width:100%;height:10px;background:var(--mcard);border-radius:99px;overflow:hidden;margin:8px 0}
+.rsv-fill{height:100%;border-radius:99px;background:var(--rsv-color);transition:width 0.4s,background 0.3s}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav-btn{padding:8px 14px;cursor:pointer;border:0.5px solid var(--card-border);border-radius:8px;background:var(--card-bg);color:var(--text);font-family:inherit;font-size:14px}
+.cal-month{font-size:14px;font-weight:600;color:var(--text)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-hdr-cell{text-align:center;font-size:10px;font-weight:600;color:var(--text2);padding:5px 0}
+.cal-day{min-height:50px;border-radius:6px;padding:3px;background:var(--mcard);cursor:pointer;transition:background 0.2s}
+.cal-day.today{background:var(--ac-light)}
+.cal-day.empty{background:transparent;cursor:default}
+.cal-num{font-size:10px;font-weight:600;color:var(--text);margin-bottom:2px}
+.cal-ev{font-size:9px;padding:1px 3px;border-radius:3px;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ew{background:var(--ac-light);color:var(--ac-dark)}
+.ep{background:#9FE1CB;color:#085041}
+.ea{background:#FAC775;color:#633806}
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.legend{display:flex;flex-direction:column;gap:6px;flex:1}
+.leg-it{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.toast-wrap{padding:0 12px;pointer-events:none}
+.toast{background:#E1F5EE;color:#085041;border:0.5px solid #9FE1CB;border-radius:10px;padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:6px;animation:slideIn 0.2s ease}
+.toast.err{background:#FCEBEB;color:#791F1F;border-color:#F7C1C1}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.rsv-contrib{background:var(--mcard);border-radius:8px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;transition:background 0.3s}
+.rsv-contrib-val{font-size:14px;font-weight:600;color:var(--btn-g)}
+.rsv-contrib-dt{font-size:11px;color:var(--text3)}
+.del-btn{padding:4px 9px;font-size:12px;border:0.5px solid #F7C1C1;border-radius:7px;background:var(--card-bg);color:#A32D2D;cursor:pointer;font-family:inherit}
+.sep-v{width:1px;height:26px;background:var(--divider)}
+.install-banner{background:var(--ac-light);border:0.5px solid var(--ac);border-radius:10px;padding:10px 14px;margin:8px 12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ac-dark)}
+.install-banner i{font-size:20px;color:var(--ac);flex-shrink:0}
+.install-banner .install-close{margin-left:auto;cursor:pointer;font-size:18px;color:var(--ac);flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div id="app">
+<div class="topbar">
+  <div class="logo"><i class="ti ti-layout-dashboard"></i> FlowDesk</div>
+  <div class="topbar-right">
+    <div class="pickers">
+      <div class="picker-group">
+        <span class="picker-label">Interface</span>
+        <div class="circles">
+          <div class="tc tc-default active" id="ui-default" onclick="setUI('default')" title="Padrão"></div>
+          <div class="tc tc-blue" id="ui-blue" onclick="setUI('blue')" title="Azul"></div>
+          <div class="tc tc-pink" id="ui-pink" onclick="setUI('pink')" title="Rosa"></div>
+          <div class="tc tc-green" id="ui-green" onclick="setUI('green')" title="Verde"></div>
+        </div>
+      </div>
+      <div class="sep-v"></div>
+      <div class="picker-group">
+        <span class="picker-label">Fundo</span>
+        <div class="circles">
+          <div class="tc tc-bg-default active" id="bg-default" onclick="setBG('default')" title="Fundo padrão"></div>
+          <div class="tc tc-bg-blue" id="bg-blue" onclick="setBG('blue')" title="Fundo azul"></div>
+          <div class="tc tc-bg-pink" id="bg-pink" onclick="setBG('pink')" title="Fundo rosa"></div>
+          <div class="tc tc-bg-green" id="bg-green" onclick="setBG('green')" title="Fundo verde"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sep-v"></div>
+    <button class="cloud-btn" id="cloud-btn" onclick="saveData(true)">
+      <i class="ti ti-cloud-upload"></i>
+      <span id="cloud-txt">Salvar</span>
+    </button>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="goPage('overview',this)"><i class="ti ti-home"></i>Geral</button>
+  <button class="nav-btn" onclick="goPage('tasks',this)"><i class="ti ti-checklist"></i>Tarefas</button>
+  <button class="nav-btn" onclick="goPage('calendar',this)"><i class="ti ti-calendar"></i>Calendário</button>
+  <button class="nav-btn" onclick="goPage('personal',this)"><i class="ti ti-user-circle"></i>Pessoal</button>
+  <button class="nav-btn" onclick="goPage('work',this)"><i class="ti ti-briefcase"></i>Trabalho</button>
+</div>
+
+<div id="toast-area" class="toast-wrap"></div>
+<div id="install-area"></div>
+
+<div class="pages" id="pages">
+
+<!-- VISÃO GERAL -->
+<div class="page show" id="page-overview">
+  <div class="g2">
+    <div class="mcard"><div class="mlabel">Receita total</div><div class="mval g" id="ov-receita">R$ 0</div><div class="msub">Pró-labore + extras</div></div>
+    <div class="mcard"><div class="mlabel">Gastos totais</div><div class="mval r" id="ov-gastos">R$ 0</div><div class="msub">Pessoal + trabalho</div></div>
+    <div class="mcard"><div class="mlabel">Saldo do mês</div><div class="mval b" id="ov-saldo">R$ 0</div><div class="msub">Disponível</div></div>
+    <div class="mcard"><div class="mlabel">Reserva</div><div class="mval" id="ov-reserva">R$ 0</div><div class="msub" id="ov-reserva-pct">0% da meta</div></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-checklist"></i> Tarefas de hoje</span><button class="btn" onclick="goPage('tasks',document.querySelectorAll('.nav-btn')[1])">Ver todas</button></div>
+    <div id="ov-tasks-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-calendar-event"></i> Próximos pagamentos</span></div>
+    <div id="ov-payments-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-chart-bar"></i> Gastos por categoria</span></div>
+    <div id="ov-bars"></div>
+  </div>
+</div>
+
+<!-- TAREFAS -->
+<div class="page" id="page-tasks">
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-plus"></i> Nova tarefa</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <input type="text" id="t-text" placeholder="Descrição da tarefa..."/>
+      <div class="row">
+        <select id="t-cat" style="flex:1"><option value="work">Trabalho</option><option value="personal">Pessoal</option><option value="payment">Pagamento</option></select>
+        <select id="t-prio" style="flex:1"><option value="h">Alta</option><option value="m">Média</option><option value="l">Baixa</option></select>
+      </div>
+      <button class="btn btn-b" onclick="addTask()" style="width:100%;justify-content:center"><i class="ti ti-plus"></i> Adicionar tarefa</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-title"><i class="ti ti-list"></i> Todas as tarefas</span>
+      <div class="row" style="gap:4px">
+        <button class="btn" id="ft-all" onclick="setFilter('all')">Todas</button>
+        <button class="btn" id="ft-work" onclick="setFilter('work')">Trab.</button>
+        <button class="btn" id="ft-personal" onclick="setFilter('personal')">Pessoal</button>
+      </div>
+    </div>
+    <div id="task-list"></div>
+  </div>
+  <div class="g2">
+    <div class="mcard"><div class="mlabel">Concluídas</div><div class="mval g" id="t-done-n">0</div></div>
+    <div class="mcard"><div class="mlabel">Pendentes</div><div class="mval b" id="t-pend-n">0</div></div>
+  </div>
+</div>
+
+<!-- CALENDÁRIO -->
+<div class="page" id="page-calendar">
+  <div class="card">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calMove(-1)"><i class="ti ti-chevron-left"></i></button>
+      <span class="cal-month" id="cal-label"></span>
+      <button class="cal-nav-btn" onclick="calMove(1)"><i class="ti ti-chevron-right"></i></button>
+    </div>
+    <div class="row" style="margin-bottom:10px;flex-wrap:wrap;gap:6px">
+      <span class="badge bw"><i class="ti ti-briefcase" style="font-size:10px"></i> Trabalho</span>
+      <span class="badge bp"><i class="ti ti-user" style="font-size:10px"></i> Pessoal</span>
+      <span class="badge ba"><i class="ti ti-receipt" style="font-size:10px"></i> Pagamento</span>
+    </div>
+    <div class="cal-grid" id="cal-hdr-cells"></div>
+    <div style="height:6px"></div>
+    <div class="cal-grid" id="cal-body"></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-calendar-plus"></i> Adicionar evento</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <input type="text" id="ev-name" placeholder="Nome do evento..."/>
+      <div class="row">
+        <input type="date" id="ev-date" style="flex:1"/>
+        <select id="ev-type" style="flex:1"><option value="work">Trabalho</option><option value="personal">Pessoal</option><option value="payment">Pagamento</option></select>
+      </div>
+      <button class="btn btn-b" onclick="addEvent()" style="width:100%;justify-content:center"><i class="ti ti-plus"></i> Adicionar evento</button>
+    </div>
+    <div style="margin-top:12px" id="ev-list"></div>
+  </div>
+</div>
+
+<!-- PESSOAL -->
+<div class="page" id="page-personal">
+  <div class="g2">
+    <div class="mcard"><div class="mlabel">Pró-labore líquido</div><div class="mval g" id="pl-liq">R$ 0</div><div class="msub">Após impostos</div></div>
+    <div class="mcard"><div class="mlabel">Gastos pessoais</div><div class="mval r" id="pe-total">R$ 0</div><div class="msub">Este mês</div></div>
+    <div class="mcard"><div class="mlabel">Saldo pessoal</div><div class="mval b" id="pe-saldo">R$ 0</div></div>
+    <div class="mcard"><div class="mlabel">Reserva</div><div class="mval" id="pe-reserva-val">R$ 0</div><div class="msub" id="pe-reserva-pct">0% da meta</div></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-coin"></i> Pró-labore</span></div>
+    <div class="mcard" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:12px;color:var(--text2)">Bruto</span>
+        <span style="font-size:18px;font-weight:600" id="pl-bruto-display">R$ 0</span>
+      </div>
+      <div class="bar-row" style="margin-bottom:4px"><span class="bar-lbl" style="font-size:11px">INSS (11%)</span><div class="bar-trk"><div class="bar-fill" style="width:11%;background:#E24B4A"></div></div><span class="bar-v" id="pl-inss-val">R$ 0</span></div>
+      <div class="bar-row"><span class="bar-lbl" style="font-size:11px">IRRF (~4%)</span><div class="bar-trk"><div class="bar-fill" style="width:4%;background:#EF9F27"></div></div><span class="bar-v" id="pl-irrf-val">R$ 0</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--mcard);border-radius:8px;margin-bottom:10px">
+      <span style="font-size:13px;color:var(--text2)">Líquido recebido</span>
+      <span style="font-size:18px;font-weight:600;color:var(--btn-g)" id="pl-liq2">R$ 0</span>
+    </div>
+    <div class="row">
+      <input type="number" id="pl-input" placeholder="Novo valor bruto (R$)..." style="flex:1"/>
+      <button class="btn btn-g" onclick="updateProlabore()">Atualizar</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-shield"></i> Reserva de emergência</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px">
+      <span>Acumulado: <strong id="rsv-acc">R$ 0</strong></span>
+      <span>Meta: <strong id="rsv-meta-display">R$ 0</strong></span>
+    </div>
+    <div class="rsv-trk"><div class="rsv-fill" id="rsv-fill" style="width:0%"></div></div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:12px" id="rsv-falta"></div>
+    <div class="divider"></div>
+    <div class="sec-lbl">Alterar meta</div>
+    <div class="row" style="margin-bottom:12px">
+      <input type="number" id="rsv-meta-input" placeholder="Nova meta (R$)..." style="flex:1"/>
+      <button class="btn btn-b" onclick="updateMeta()">Definir</button>
+    </div>
+    <div class="sec-lbl">Registrar contribuição</div>
+    <div class="row" style="margin-bottom:12px">
+      <input type="number" id="rsv-add" placeholder="Valor depositado (R$)..." style="flex:1"/>
+      <input type="date" id="rsv-date" style="width:145px"/>
+    </div>
+    <button class="btn btn-g" onclick="addContrib()" style="width:100%;justify-content:center;margin-bottom:12px"><i class="ti ti-plus"></i> Adicionar contribuição</button>
+    <div id="rsv-contribs"></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-receipt"></i> Gastos pessoais</span><button class="btn btn-g" onclick="showAddPersonal()"><i class="ti ti-plus"></i> Novo</button></div>
+    <div id="add-personal-form" style="display:none;margin-bottom:12px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <input type="text" id="pe-name" placeholder="Descrição..."/>
+        <div class="row">
+          <input type="number" id="pe-val" placeholder="Valor (R$)" style="flex:1"/>
+          <select id="pe-tipo" style="flex:1"><option value="fixed">Fixo</option><option value="var">Variável</option></select>
+        </div>
+        <button class="btn btn-g" onclick="addPersonalExp()" style="width:100%;justify-content:center">Registrar gasto</button>
+      </div>
+      <div class="divider"></div>
+    </div>
+    <div id="personal-exp-list"></div>
+  </div>
+</div>
+
+<!-- TRABALHO -->
+<div class="page" id="page-work">
+  <div class="g2">
+    <div class="mcard"><div class="mlabel">Receita trabalho</div><div class="mval g" id="wk-receita">R$ 0</div></div>
+    <div class="mcard"><div class="mlabel">Despesas trabalho</div><div class="mval r" id="wk-gastos">R$ 0</div></div>
+    <div class="mcard"><div class="mlabel">Margem operacional</div><div class="mval b" id="wk-margem">0%</div></div>
+    <div class="mcard"><div class="mlabel">Tarefas trabalho</div><div class="mval" id="wk-tasks">0</div></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-coins"></i> Receita do mês</span></div>
+    <div class="row" style="margin-bottom:8px">
+      <input type="number" id="wk-rec-val" placeholder="Valor (R$)" style="flex:1"/>
+      <input type="text" id="wk-rec-desc" placeholder="Descrição" style="flex:1"/>
+    </div>
+    <button class="btn btn-g" onclick="addWorkIncome()" style="width:100%;justify-content:center"><i class="ti ti-plus"></i> Registrar receita</button>
+    <div class="divider"></div>
+    <div id="wk-income-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-building"></i> Despesas de trabalho</span><button class="btn btn-b" onclick="showAddWork()"><i class="ti ti-plus"></i> Nova</button></div>
+    <div id="add-work-form" style="display:none;margin-bottom:12px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <input type="text" id="wk-name" placeholder="Descrição da despesa..."/>
+        <div class="row">
+          <input type="number" id="wk-val" placeholder="Valor (R$)" style="flex:1"/>
+          <select id="wk-tipo" style="flex:1"><option value="fixed">Fixo</option><option value="var">Variável</option></select>
+        </div>
+        <button class="btn btn-b" onclick="addWorkExp()" style="width:100%;justify-content:center">Registrar despesa</button>
+      </div>
+      <div class="divider"></div>
+    </div>
+    <div id="work-exp-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><span class="card-title"><i class="ti ti-chart-pie"></i> Distribuição de despesas</span></div>
+    <div class="donut-wrap">
+      <svg id="donut-svg" width="90" height="90" viewBox="0 0 90 90"></svg>
+      <div class="legend" id="donut-legend"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /pages -->
+</div><!-- /app -->
+
+<script>
+const KEY='flowdesk_pwa_v1';
+const BG_COLORS={default:'#f4f4f2',blue:'#ddeaf7',pink:'#fce8f1',green:'#daf0e4'};
+const BG_MCARDS={default:'#e8e8e4',blue:'#c8ddf2',pink:'#f7d0e4',green:'#bde4cc'};
+
+let ST={
+  uiTheme:'default',bgTheme:'default',
+  prolabore:8000,
+  reserva:{meta:30000,total:18200,contribs:[{val:5000,date:'2025-01-15'},{val:8200,date:'2025-02-10'},{val:5000,date:'2025-03-20'}]},
+  tasks:[
+    {id:1,text:'Reunião com cliente XYZ',cat:'work',prio:'h',done:true},
+    {id:2,text:'Enviar proposta comercial',cat:'work',prio:'h',done:false},
+    {id:3,text:'Pagar fatura cartão',cat:'payment',prio:'m',done:false},
+    {id:4,text:'Academia',cat:'personal',prio:'l',done:false}
+  ],
+  events:[
+    {id:1,name:'Reunião XYZ',date:'2025-05-07',type:'work'},
+    {id:2,name:'Pró-labore',date:'2025-05-10',type:'payment'},
+    {id:3,name:'Academia',date:'2025-05-12',type:'personal'},
+    {id:4,name:'Aluguel',date:'2025-05-18',type:'payment'},
+    {id:5,name:'Sprint review',date:'2025-05-22',type:'work'},
+    {id:6,name:'Plano saúde',date:'2025-05-25',type:'payment'}
+  ],
+  personalExp:[
+    {id:1,name:'Aluguel residencial',val:2800,tipo:'fixed'},
+    {id:2,name:'Plano de saúde',val:540,tipo:'fixed'},
+    {id:3,name:'Alimentação',val:1200,tipo:'var'},
+    {id:4,name:'Transporte',val:600,tipo:'var'}
+  ],
+  workExp:[
+    {id:1,name:'Aluguel escritório',val:2200,tipo:'fixed'},
+    {id:2,name:'Software / assinaturas',val:380,tipo:'fixed'},
+    {id:3,name:'Fornecedores',val:670,tipo:'var'}
+  ],
+  workIncome:[{id:1,val:18000,desc:'Faturamento maio'}],
+  calYear:2025,calMonth:4
+};
+
+function load(){try{const s=localStorage.getItem(KEY);if(s)ST=JSON.parse(s);}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+
+function setUI(t){
+  ST.uiTheme=t;
+  const app=document.getElementById('app');
+  app.removeAttribute('data-theme');
+  if(t!=='default')app.setAttribute('data-theme',t);
+  document.querySelectorAll('[id^="ui-"]').forEach(c=>c.classList.remove('active'));
+  document.getElementById('ui-'+t).classList.add('active');
+  save();renderAll();
+}
+function setBG(t){
+  ST.bgTheme=t;
+  document.getElementById('app').style.background=BG_COLORS[t];
+  document.querySelectorAll('[id^="bg-"]').forEach(c=>c.classList.remove('active'));
+  document.getElementById('bg-'+t).classList.add('active');
+  document.querySelectorAll('.mcard,.rsv-contrib').forEach(el=>el.style.background=BG_MCARDS[t]);
+  save();renderCal();
+}
+function applyBG(){
+  const t=ST.bgTheme||'default';
+  document.getElementById('app').style.background=BG_COLORS[t];
+  document.querySelectorAll('[id^="bg-"]').forEach(c=>c.classList.remove('active'));
+  const el=document.getElementById('bg-'+t);if(el)el.classList.add('active');
+}
+
+function saveData(manual){
+  const btn=document.getElementById('cloud-btn'),txt=document.getElementById('cloud-txt');
+  btn.className='cloud-btn saving';txt.textContent='Salvando...';
+  save();
+  setTimeout(()=>{
+    btn.className='cloud-btn saved';txt.textContent='Salvo!';
+    if(manual)toast('Dados salvos com sucesso!','ok');
+    setTimeout(()=>{btn.className='cloud-btn';txt.textContent='Salvar';},2200);
+  },700);
+}
+
+function toast(msg,type){
+  const a=document.getElementById('toast-area');
+  const d=document.createElement('div');
+  d.className='toast'+(type==='err'?' err':'');
+  d.innerHTML='<i class="ti ti-'+(type==='err'?'alert-circle':'circle-check')+'"></i>'+msg;
+  a.appendChild(d);setTimeout(()=>d.remove(),3000);
+}
+
+function fmt(n){return'R$ '+Math.round(n).toLocaleString('pt-BR');}
+function pct(v,t){return t>0?Math.round(v/t*100):0;}
+function getAC(){const m={default:{w:'#185FA5',p:'#1D9E75'},blue:{w:'#185FA5',p:'#378ADD'},pink:{w:'#993556',p:'#D4537E'},green:{w:'#3B6D11',p:'#639922'}};return m[ST.uiTheme]||m.default;}
+
+function calcTotals(){
+  const peTotal=ST.personalExp.reduce((a,e)=>a+e.val,0);
+  const wkTotal=ST.workExp.reduce((a,e)=>a+e.val,0);
+  const wkInc=ST.workIncome.reduce((a,e)=>a+e.val,0);
+  const plLiq=Math.round(ST.prolabore*0.85);
+  return{peTotal,wkTotal,wkInc,plLiq,receita:plLiq+wkInc,gastos:peTotal+wkTotal,saldo:plLiq+wkInc-peTotal-wkTotal,rsvPct:pct(ST.reserva.total,ST.reserva.meta)};
+}
+
+function renderAll(){renderOverview();renderTasks();renderCal();renderPersonal();renderWork();applyBG();}
+
+function renderOverview(){
+  const t=calcTotals();
+  document.getElementById('ov-receita').textContent=fmt(t.receita);
+  document.getElementById('ov-gastos').textContent=fmt(t.gastos);
+  document.getElementById('ov-saldo').textContent=fmt(t.saldo);
+  document.getElementById('ov-reserva').textContent=fmt(ST.reserva.total);
+  document.getElementById('ov-reserva-pct').textContent=t.rsvPct+'% da meta';
+  document.getElementById('ov-tasks-list').innerHTML=ST.tasks.slice(0,4).map(tk=>`
+    <div class="task-row">
+      <div class="chk ${tk.done?'done':''}" onclick="toggleTaskOv(${tk.id})">${tk.done?'<i class="ti ti-check" style="font-size:11px"></i>':''}</div>
+      <div class="prio-dot p${tk.prio}"></div>
+      <span class="task-txt ${tk.done?'done':''}">${tk.text}</span>
+      <span class="badge ${tk.cat==='work'?'bw':tk.cat==='payment'?'ba':'bp'}">${tk.cat==='work'?'trab':tk.cat==='payment'?'pgto':'pessoal'}</span>
+    </div>`).join('');
+  const upcoming=ST.events.filter(e=>e.type==='payment').slice(0,4);
+  document.getElementById('ov-payments-list').innerHTML=upcoming.length?upcoming.map(e=>`
+    <div class="pay-item"><div><div class="pay-name">${e.name}</div><div class="pay-sub">${e.date}</div></div><span class="badge ba">pgto</span></div>`).join(''):'<div style="font-size:13px;color:var(--text3);padding:8px 0">Nenhum pagamento cadastrado</div>';
+  const ac=getAC();
+  const all=[...ST.personalExp.map(e=>({...e,tag:'p'})),...ST.workExp.map(e=>({...e,tag:'w'}))].sort((a,b)=>b.val-a.val);
+  const max=all.length?all[0].val:1;
+  document.getElementById('ov-bars').innerHTML=all.slice(0,6).map(e=>`
+    <div class="bar-row"><span class="bar-lbl">${e.name}</span><div class="bar-trk"><div class="bar-fill" style="width:${pct(e.val,max)}%;background:${e.tag==='w'?ac.w:ac.p}"></div></div><span class="bar-v">${fmt(e.val)}</span></div>`).join('');
+}
+
+function toggleTaskOv(id){const t=ST.tasks.find(x=>x.id===id);if(t){t.done=!t.done;save();renderAll();}}
+
+let taskFilter='all';
+function setFilter(f){
+  taskFilter=f;
+  ['all','work','personal'].forEach(x=>{
+    const b=document.getElementById('ft-'+x);if(!b)return;
+    if(x===f)b.classList.add('btn-b');else b.classList.remove('btn-b');
+  });
+  renderTasks();
+}
+function renderTasks(){
+  const src=taskFilter==='all'?ST.tasks:ST.tasks.filter(t=>t.cat===taskFilter);
+  document.getElementById('task-list').innerHTML=src.length?src.map(t=>`
+    <div class="task-row">
+      <div class="chk ${t.done?'done':''}" onclick="toggleTask(${t.id})">${t.done?'<i class="ti ti-check" style="font-size:11px"></i>':''}</div>
+      <div class="prio-dot p${t.prio}"></div>
+      <span class="task-txt ${t.done?'done':''}">${t.text}</span>
+      <span class="badge ${t.cat==='work'?'bw':t.cat==='payment'?'ba':'bp'}" style="margin-left:auto">${t.cat==='work'?'trab':t.cat==='payment'?'pgto':'pessoal'}</span>
+      <button class="del-btn" onclick="delTask(${t.id})"><i class="ti ti-trash"></i></button>
+    </div>`).join(''):'<div style="font-size:13px;color:var(--text3);padding:10px 0;text-align:center">Nenhuma tarefa encontrada</div>';
+  const done=ST.tasks.filter(t=>t.done).length;
+  document.getElementById('t-done-n').textContent=done;
+  document.getElementById('t-pend-n').textContent=ST.tasks.length-done;
+}
+function toggleTask(id){const t=ST.tasks.find(x=>x.id===id);if(t){t.done=!t.done;save();renderAll();}}
+function delTask(id){ST.tasks=ST.tasks.filter(t=>t.id!==id);save();renderAll();}
+function addTask(){
+  const text=document.getElementById('t-text').value.trim();
+  if(!text){toast('Digite a descrição da tarefa','err');return;}
+  ST.tasks.push({id:Date.now(),text,cat:document.getElementById('t-cat').value,prio:document.getElementById('t-prio').value,done:false});
+  document.getElementById('t-text').value='';save();renderAll();toast('Tarefa adicionada!','ok');
+}
+
+const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function calMove(d){ST.calMonth+=d;if(ST.calMonth>11){ST.calMonth=0;ST.calYear++;}if(ST.calMonth<0){ST.calMonth=11;ST.calYear--;}save();renderCal();}
+function renderCal(){
+  document.getElementById('cal-label').textContent=MONTHS[ST.calMonth]+' '+ST.calYear;
+  document.getElementById('cal-hdr-cells').innerHTML=DAYS.map(d=>`<div class="cal-hdr-cell">${d}</div>`).join('');
+  const firstDay=new Date(ST.calYear,ST.calMonth,1).getDay();
+  const dim=new Date(ST.calYear,ST.calMonth+1,0).getDate();
+  const today=new Date();const isNow=today.getFullYear()===ST.calYear&&today.getMonth()===ST.calMonth;
+  const ms=String(ST.calMonth+1).padStart(2,'0');
+  const bgM=BG_MCARDS[ST.bgTheme||'default'];
+  let cells=[];for(let i=0;i<firstDay;i++)cells.push(null);for(let d=1;d<=dim;d++)cells.push(d);
+  document.getElementById('cal-body').innerHTML=cells.map(c=>{
+    if(!c)return'<div class="cal-day empty"></div>';
+    const dk=`${ST.calYear}-${ms}-${String(c).padStart(2,'0')}`;
+    const evs=ST.events.filter(e=>e.date===dk);
+    const isTd=isNow&&c===today.getDate();
+    return`<div class="cal-day${isTd?' today':''}" style="${!isTd?'background:'+bgM:''}">\
+<div class="cal-num">${c}</div>${evs.map(e=>`<div class="cal-ev e${e.type[0]}">${e.name}</div>`).join('')}</div>`;
+  }).join('');
+  renderEvList();
+}
+function renderEvList(){
+  const ms=String(ST.calMonth+1).padStart(2,'0');
+  const evs=ST.events.filter(e=>e.date.startsWith(`${ST.calYear}-${ms}`)).sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('ev-list').innerHTML=evs.length?evs.map(e=>`
+    <div class="pay-item"><div><div class="pay-name">${e.name}</div><div class="pay-sub">${e.date}</div></div>
+    <div class="row" style="gap:6px"><span class="badge ${e.type==='work'?'bw':e.type==='payment'?'ba':'bp'}">${e.type==='work'?'trab':e.type==='payment'?'pgto':'pessoal'}</span>
+    <button class="del-btn" onclick="delEvent(${e.id})"><i class="ti ti-trash"></i></button></div></div>`).join(''):'<div style="font-size:13px;color:var(--text3);padding:8px 0">Nenhum evento neste mês</div>';
+}
+function addEvent(){
+  const name=document.getElementById('ev-name').value.trim(),date=document.getElementById('ev-date').value;
+  if(!name||!date){toast('Preencha nome e data','err');return;}
+  ST.events.push({id:Date.now(),name,date,type:document.getElementById('ev-type').value});
+  document.getElementById('ev-name').value='';document.getElementById('ev-date').value='';
+  save();renderCal();toast('Evento adicionado!','ok');
+}
+function delEvent(id){ST.events=ST.events.filter(e=>e.id!==id);save();renderCal();}
+
+function renderPersonal(){
+  const t=calcTotals();
+  document.getElementById('pl-liq').textContent=fmt(t.plLiq);
+  document.getElementById('pe-total').textContent=fmt(t.peTotal);
+  document.getElementById('pe-saldo').textContent=fmt(t.plLiq-t.peTotal);
+  document.getElementById('pe-reserva-val').textContent=fmt(ST.reserva.total);
+  document.getElementById('pe-reserva-pct').textContent=t.rsvPct+'% da meta';
+  document.getElementById('pl-bruto-display').textContent=fmt(ST.prolabore);
+  document.getElementById('pl-inss-val').textContent=fmt(Math.round(ST.prolabore*0.11));
+  document.getElementById('pl-irrf-val').textContent=fmt(Math.round(ST.prolabore*0.04));
+  document.getElementById('pl-liq2').textContent=fmt(t.plLiq);
+  document.getElementById('rsv-acc').textContent=fmt(ST.reserva.total);
+  document.getElementById('rsv-meta-display').textContent=fmt(ST.reserva.meta);
+  document.getElementById('rsv-fill').style.width=Math.min(pct(ST.reserva.total,ST.reserva.meta),100)+'%';
+  document.getElementById('rsv-falta').textContent=ST.reserva.total>=ST.reserva.meta?'🎉 Meta atingida! Parabéns!':'Faltam '+fmt(ST.reserva.meta-ST.reserva.total)+' para a meta';
+  const bg=BG_MCARDS[ST.bgTheme||'default'];
+  document.getElementById('rsv-contribs').innerHTML=ST.reserva.contribs.length?ST.reserva.contribs.map((c,i)=>`
+    <div class="rsv-contrib" style="background:${bg}">
+      <div><div class="rsv-contrib-val">+ ${fmt(c.val)}</div><div class="rsv-contrib-dt">${c.date||'sem data'}</div></div>
+      <button class="del-btn" onclick="delContrib(${i})"><i class="ti ti-trash"></i></button>
+    </div>`).join(''):'<div style="font-size:13px;color:var(--text3)">Nenhuma contribuição ainda</div>';
+  document.getElementById('personal-exp-list').innerHTML=ST.personalExp.length?ST.personalExp.map(e=>`
+    <div class="pay-item"><div><div class="pay-name">${e.name}</div><div class="pay-sub">${e.tipo==='fixed'?'Fixo':'Variável'}</div></div>
+    <div class="row" style="gap:6px"><span class="pay-val deb">${fmt(e.val)}</span>
+    <button class="del-btn" onclick="delPersonalExp(${e.id})"><i class="ti ti-trash"></i></button></div></div>`).join(''):'<div style="font-size:13px;color:var(--text3);padding:8px 0">Nenhum gasto cadastrado</div>';
+}
+function updateProlabore(){
+  const v=parseFloat(document.getElementById('pl-input').value);
+  if(!v||v<=0){toast('Valor inválido','err');return;}
+  ST.prolabore=v;document.getElementById('pl-input').value='';save();renderAll();toast('Pró-labore atualizado!','ok');
+}
+function updateMeta(){
+  const v=parseFloat(document.getElementById('rsv-meta-input').value);
+  if(!v||v<=0){toast('Valor inválido','err');return;}
+  ST.reserva.meta=v;document.getElementById('rsv-meta-input').value='';save();renderAll();toast('Meta atualizada!','ok');
+}
+function addContrib(){
+  const v=parseFloat(document.getElementById('rsv-add').value);
+  const d=document.getElementById('rsv-date').value;
+  if(!v||v<=0){toast('Valor inválido','err');return;}
+  ST.reserva.contribs.push({val:v,date:d});ST.reserva.total+=v;
+  document.getElementById('rsv-add').value='';document.getElementById('rsv-date').value='';
+  save();renderAll();toast('Contribuição registrada!','ok');
+}
+function delContrib(i){ST.reserva.total-=ST.reserva.contribs[i].val;ST.reserva.contribs.splice(i,1);save();renderAll();}
+function showAddPersonal(){const f=document.getElementById('add-personal-form');f.style.display=f.style.display==='none'?'block':'none';}
+function addPersonalExp(){
+  const name=document.getElementById('pe-name').value.trim(),val=parseFloat(document.getElementById('pe-val').value);
+  if(!name||!val){toast('Preencha nome e valor','err');return;}
+  ST.personalExp.push({id:Date.now(),name,val,tipo:document.getElementById('pe-tipo').value});
+  document.getElementById('pe-name').value='';document.getElementById('pe-val').value='';save();renderAll();toast('Gasto registrado!','ok');
+}
+function delPersonalExp(id){ST.personalExp=ST.personalExp.filter(e=>e.id!==id);save();renderAll();}
+
+function renderWork(){
+  const t=calcTotals();
+  document.getElementById('wk-receita').textContent=fmt(t.wkInc);
+  document.getElementById('wk-gastos').textContent=fmt(t.wkTotal);
+  document.getElementById('wk-margem').textContent=(t.wkInc>0?pct(t.wkInc-t.wkTotal,t.wkInc):0)+'%';
+  document.getElementById('wk-tasks').textContent=ST.tasks.filter(t=>t.cat==='work').length;
+  document.getElementById('wk-income-list').innerHTML=ST.workIncome.length?ST.workIncome.map(e=>`
+    <div class="pay-item"><div><div class="pay-name">${e.desc}</div></div>
+    <div class="row" style="gap:6px"><span class="pay-val cre">${fmt(e.val)}</span>
+    <button class="del-btn" onclick="delWorkInc(${e.id})"><i class="ti ti-trash"></i></button></div></div>`).join(''):'<div style="font-size:13px;color:var(--text3)">Nenhuma receita cadastrada</div>';
+  document.getElementById('work-exp-list').innerHTML=ST.workExp.length?ST.workExp.map(e=>`
+    <div class="pay-item"><div><div class="pay-name">${e.name}</div><div class="pay-sub">${e.tipo==='fixed'?'Fixo':'Variável'}</div></div>
+    <div class="row" style="gap:6px"><span class="pay-val deb">${fmt(e.val)}</span>
+    <button class="del-btn" onclick="delWorkExp(${e.id})"><i class="ti ti-trash"></i></button></div></div>`).join(''):'<div style="font-size:13px;color:var(--text3)">Nenhuma despesa cadastrada</div>';
+  renderDonut();
+}
+function addWorkIncome(){
+  const val=parseFloat(document.getElementById('wk-rec-val').value),desc=document.getElementById('wk-rec-desc').value.trim()||'Receita';
+  if(!val||val<=0){toast('Valor inválido','err');return;}
+  ST.workIncome.push({id:Date.now(),val,desc});
+  document.getElementById('wk-rec-val').value='';document.getElementById('wk-rec-desc').value='';save();renderAll();toast('Receita registrada!','ok');
+}
+function delWorkInc(id){ST.workIncome=ST.workIncome.filter(e=>e.id!==id);save();renderAll();}
+function showAddWork(){const f=document.getElementById('add-work-form');f.style.display=f.style.display==='none'?'block':'none';}
+function addWorkExp(){
+  const name=document.getElementById('wk-name').value.trim(),val=parseFloat(document.getElementById('wk-val').value);
+  if(!name||!val){toast('Preencha nome e valor','err');return;}
+  ST.workExp.push({id:Date.now(),name,val,tipo:document.getElementById('wk-tipo').value});
+  document.getElementById('wk-name').value='';document.getElementById('wk-val').value='';save();renderAll();toast('Despesa registrada!','ok');
+}
+function delWorkExp(id){ST.workExp=ST.workExp.filter(e=>e.id!==id);save();renderAll();}
+function renderDonut(){
+  const ac=getAC();const colors=[ac.w,ac.p,'#EF9F27','#E24B4A','#7F77DD'];
+  const items=ST.workExp.map((e,i)=>({name:e.name,val:e.val,color:colors[i%colors.length]}));
+  const total=items.reduce((a,e)=>a+e.val,0);
+  const svg=document.getElementById('donut-svg');
+  if(!total){svg.innerHTML='<circle cx="45" cy="45" r="32" fill="none" stroke="#e8e8e4" stroke-width="14"/>';document.getElementById('donut-legend').innerHTML='<div style="font-size:12px;color:var(--text3)">Sem dados</div>';return;}
+  const circ=2*Math.PI*32;let off=0,paths='';
+  items.forEach(it=>{const dash=circ*(it.val/total);paths+=`<circle cx="45" cy="45" r="32" fill="none" stroke="${it.color}" stroke-width="14" stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 45 45)"/>`;off+=dash;});
+  svg.innerHTML=paths;
+  document.getElementById('donut-legend').innerHTML=items.map(it=>`<div class="leg-it"><div class="leg-dot" style="background:${it.color}"></div>${it.name} — ${pct(it.val,total)}%</div>`).join('');
+}
+
+function goPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('show');
+  el.classList.add('active');
+  document.getElementById('pages').scrollTop=0;
+  if(id==='calendar')renderCal();
+  if(id==='tasks')renderTasks();
+}
+
+// PWA install prompt
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  const area=document.getElementById('install-area');
+  area.innerHTML=`<div class="install-banner">
+    <i class="ti ti-device-mobile"></i>
+    <span><strong>Instalar FlowDesk</strong> — adicionar à tela inicial para usar offline</span>
+    <button onclick="installPWA()" style="background:var(--btn-b);color:#fff;border:none;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;font-family:inherit;flex-shrink:0">Instalar</button>
+    <span class="install-close" onclick="this.closest('.install-banner').remove()">×</span>
+  </div>`;
+});
+function installPWA(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('install-area').innerHTML='';});
+}
+
+// Service Worker
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+  });
+}
+
+load();
+setUI(ST.uiTheme||'default');
+applyBG();
+renderAll();
+setFilter('all');
+setInterval(()=>saveData(false),30000);
+</script>
+</body>
+</html>
